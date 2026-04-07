@@ -41,28 +41,31 @@ class ListaZadan:
         for i, j in enumerate(self.lista_zadan):
             print(f"{i + 1}. {j.nazwa_zadania} - {j.status_zadania}")
 
-print("Witamy w programie do zarządzania zadaniami")
-lista_zadan = ListaZadan()
-while True:
-    print("1.Dodaj zadanie \n2.Usuń zadanie \n3.Zmień status zadania \n4.Wyświetl listę zadań \n5.Zakończ program")
-    wybor = int(input("Podaj swój wybór: "))
-    if wybor == 1:
-        nazwa_zadania = input("Podaj nazwę zadania: ")
-        status_zadania = input("Podaj status zadania: ")
-        zadanie = Zadanie(nazwa_zadania, status_zadania)
-        print(lista_zadan.dodaj_zadanie(zadanie))
-    elif wybor == 2:
-        lista_zadan.wyswietl_liste_zadan()
-        indeks_zadania = (int(input("Podaj numer zadania, które chcesz usunąć: "))) - 1
-        print(lista_zadan.usun_zadanie(indeks_zadania))
-    elif wybor == 3:
-        lista_zadan.wyswietl_liste_zadan()
-        indeks_zadania = (int(input("Podaj numer zadania, status którego chcesz zmienić: "))) - 1
-        zadanie_w_ktorym_zmieniamy_status = lista_zadan.lista_zadan[indeks_zadania]
-        nowy_status_zadania = input("Podaj status zadania: ")
-        print(zadanie_w_ktorym_zmieniamy_status.zmien_status_zadania(nowy_status_zadania))
-    elif wybor == 4:
-        lista_zadan.wyswietl_liste_zadan()
-    elif wybor == 5:
-        print("Do zobaczenia")
-        break
+
+# Без цього блоку — код запускався б при кожному імпорті
+if __name__ == "__main__":
+    print("Witamy w programie do zarządzania zadaniami")
+    lista_zadan = ListaZadan()
+    while True:
+        print("1.Dodaj zadanie \n2.Usuń zadanie \n3.Zmień status zadania \n4.Wyświetl listę zadań \n5.Zakończ program")
+        wybor = int(input("Podaj swój wybór: "))
+        if wybor == 1:
+            nazwa_zadania = input("Podaj nazwę zadania: ")
+            status_zadania = input("Podaj status zadania: ")
+            zadanie = Zadanie(nazwa_zadania, status_zadania)
+            print(lista_zadan.dodaj_zadanie(zadanie))
+        elif wybor == 2:
+            lista_zadan.wyswietl_liste_zadan()
+            indeks_zadania = (int(input("Podaj numer zadania, które chcesz usunąć: "))) - 1
+            print(lista_zadan.usun_zadanie(indeks_zadania))
+        elif wybor == 3:
+            lista_zadan.wyswietl_liste_zadan()
+            indeks_zadania = (int(input("Podaj numer zadania, status którego chcesz zmienić: "))) - 1
+            zadanie_w_ktorym_zmieniamy_status = lista_zadan.lista_zadan[indeks_zadania]
+            nowy_status_zadania = input("Podaj status zadania: ")
+            print(zadanie_w_ktorym_zmieniamy_status.zmien_status_zadania(nowy_status_zadania))
+        elif wybor == 4:
+            lista_zadan.wyswietl_liste_zadan()
+        elif wybor == 5:
+            print("Do zobaczenia")
+            break

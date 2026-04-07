@@ -1,5 +1,10 @@
+"""
+pytest test_simple.py
+треба завжди — саме pytest знаходить всі функції test_*,
+запускає їх і виводить результат.
+"""
+
 from todoapp import Zadanie, ListaZadan
-import pytest
 
 # Zadanie.opis()
 
